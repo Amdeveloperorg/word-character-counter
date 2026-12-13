@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free Online Word &amp; Character Counter | Am Developer</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs online for free. Check estimated reading and speaking time with the Am Developer word counter.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Am Developer">
+<meta name="theme-color" content="#1859d1">
+
+<link rel="canonical" href="https://amdeveloper.site/projects/word-counter.html">
+<link rel="icon" type="image/png" href="https://amdeveloper.site/images/logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Am Developer">
+<meta property="og:title" content="Free Online Word &amp; Character Counter">
+<meta property="og:description" content="Count words, characters and paragraphs instantly with reading and speaking time estimates.">
+<meta property="og:url" content="https://amdeveloper.site/projects/word-counter.html">
+<meta property="og:image" content="https://amdeveloper.site/images/logo.png">
+<meta property="og:image:alt" content="Am Developer logo">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Word &amp; Character Counter">
+<meta name="twitter:description" content="Free browser-based word counter and text analysis tool.">
+<meta name="twitter:image" content="https://amdeveloper.site/images/logo.png">
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Word & Character Counter",
+    "url": "https://amdeveloper.site/projects/word-counter.html",
+    "description": "Free online word counter, character counter and text analysis tool.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Am Developer",
+        "url": "https://amdeveloper.site/",
+        "logo": "https://amdeveloper.site/images/logo.png"
+    }
+}
+</script>
+
+<style>
+:root {
+    --blue: #1859d1;
+    --dark: #17263e;
+    --muted: #52647b;
+    --border: #dbe3ef;
+    --background: #f5f7fb;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--dark);
+    background: var(--background);
+    line-height: 1.6;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+.nav, footer {
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 800;
+}
+.brand img { object-fit: contain; }
+.brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+main {
+    max-width: 1040px;
+    margin: auto;
+    padding: 38px 24px 50px;
+}
+.category {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin: 10px 0 14px;
+}
+p { margin: 0 0 12px; }
+.subtitle { color: var(--muted); }
+.panel, .info {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 24px 0;
+}
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.metric {
+    background: #f0f5ff;
+    border: 1px solid #e0e9fa;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+.metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+.metric strong {
+    display: block;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--blue);
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+textarea, input[type="file"] {
+    width: 100%;
+    border: 1px solid #b7c6da;
+    border-radius: 9px;
+    padding: 12px;
+    background: white;
+    color: var(--dark);
+    font: inherit;
+}
+textarea {
+    min-height: 300px;
+    resize: vertical;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 12px 0 18px;
+}
+button {
+    border: 1px solid var(--blue);
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+}
+button:hover { background: #1249ae; }
+button.secondary {
+    background: white;
+    color: var(--blue);
+    border-color: #a7bfe9;
+}
+button.secondary:hover { background: #edf3ff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.hint, .privacy, #status {
+    color: var(--muted);
+    font-size: 13px;
+}
+#status { margin: 12px 0 0; }
+#status:empty { display: none; }
+.error { color: #b42318 !important; }
+.success { color: #167348 !important; }
+.info h2 { font-size: 22px; margin: 0 0 12px; }
+.info h3 { font-size: 16px; margin: 18px 0 6px; }
+.info p { color: var(--muted); }
+footer {
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+}
+:focus-visible {
+    outline: 3px solid #80a7f7;
+    outline-offset: 3px;
+}
+@media (max-width: 750px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main { padding: 28px 16px 40px; }
+    .nav, footer { padding: 14px 16px; }
+    .panel, .info { padding: 18px; }
+    textarea { min-height: 230px; }
+    .metric { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <a class="brand" href="https://amdeveloper.site/">
+            <img src="https://amdeveloper.site/images/logo.png"
+                 alt="Am Developer logo" width="48" height="48">
+            <span>
+                Am Developer
+                <small>FREE ONLINE TOOLS</small>
+            </span>
+        </a>
+        <a href="https://amdeveloper.site/">Main Website</a>
+    </div>
+</header>
+
+<main>
+<article>
+
+    <span class="category">Productivity Tools</span>
+
+    <h1>Free Online Word &amp; Character Counter</h1>
+
+    <p class="subtitle">
+        Count words, characters, sentences and paragraphs instantly.
+        Analyze your essays, articles, assignments and social media content.
+    </p>
+
+    <noscript>
+        <p class="error">Please enable JavaScript to use this tool.</p>
+    </noscript>
+
+    <section class="panel" aria-label="Word and character counter">
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Words</span>
+                <strong id="words">0</strong>
+            </div>
+
+            <div class="metric">
+                <span>Characters</span>
+                <strong id="characters">0</strong>
+            </div>
+
+            <div class="metric">
+                <span>Without Whitespace</span>
+                <strong id="withoutWhitespace">0</strong>
+            </div>
+
+            <div class="metric">
+                <span>Sentences</span>
+                <strong id="sentences">0</strong>
+            </div>
+
+            <div class="metric">
+                <span>Paragraphs</span>
+                <strong id="paragraphs">0</strong>
+            </div>
+
+            <div class="metric">
+                <span>Lines</span>
+                <strong id="lines">0</strong>
+            </div>
+
+            <div class="metric">
+                <span>Reading Time</span>
+                <strong id="reading">0 sec</strong>
+            </div>
+
+            <div class="metric">
+                <span>Speaking Time</span>
+                <strong id="speaking">0 sec</strong>
+            </div>
+        </div>
+
+        <label for="source">Enter or paste your text</label>
+
+        <textarea id="source" rows="12" maxlength="1048576"
+                  placeholder="Start typing or paste your content here..."
+                  spellcheck="true"></textarea>
+
+        <p class="hint">
+            Statistics update automatically as you type.
+        </p>
+
+        <div class="actions">
+            <button type="button" id="copy" disabled>Copy Text</button>
+            <button type="button" id="download" class="secondary" disabled>
+                Download TXT
+            </button>
+            <button type="button" id="example" class="secondary">
+                Load Example
+            </button>
+            <button type="button" id="clear" class="secondary">
+                Clear Text
+            </button>
+        </div>
+
+        <label for="file">Upload a text file</label>
+        <input type="file" id="file" accept=".txt,text/plain">
+
+        <p class="hint" style="margin-top:8px">
+            Maximum file size: 1 MB.
+            Reading speed: 200 WPM · Speaking speed: 130 WPM.
+        </p>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <p class="privacy">
+        Free to use · No registration required ·
+        Your text is processed locally in your browser.
+    </p>
+
+    <section class="info">
+        <h2>What is a Word Counter?</h2>
+
+        <p>
+            A word counter helps students, writers, developers and
+            professionals measure the length of written content.
+            It provides instant text statistics without requiring
+            manual counting or additional software.
+        </p>
+
+        <h3>How to use this word counter</h3>
+        <ol>
+            <li>Type or paste your content into the text editor.</li>
+            <li>View the automatically updated text statistics.</li>
+            <li>Check estimated reading and speaking time.</li>
+            <li>Copy your content or download it as a TXT file.</li>
+        </ol>
+
+        <h3>Who can use this tool?</h3>
+        <p>
+            Students preparing assignments, researchers writing reports,
+            bloggers creating articles, professionals preparing documents
+            and social media managers checking content length.
+        </p>
+    </section>
+
+    <section class="info">
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Is this word counter free?</h3>
+        <p>Yes. No registration or subscription is required.</p>
+
+        <h3>How are words and sentences counted?</h3>
+        <p>
+            Supported browsers use Unicode-aware text segmentation.
+            Older browsers use a basic whitespace-based word count
+            and punctuation-based sentence estimate. Counts may
+            differ between applications.
+        </p>
+
+        <h3>Does the character count include spaces?</h3>
+        <p>
+            Yes. Characters are counted as Unicode code points.
+            The Without Whitespace counter excludes spaces, tabs
+            and line breaks. Some combined emojis may count as
+            multiple code points.
+        </p>
+
+        <h3>How are paragraphs and lines counted?</h3>
+        <p>
+            Paragraphs are non-empty blocks separated by blank lines.
+            Lines are counted using explicit line breaks, not visual wrapping.
+        </p>
+
+        <h3>How is reading time calculated?</h3>
+        <p>
+            Reading time is estimated using 200 words per minute,
+            while speaking time uses 130 words per minute.
+            Actual time varies by person and content.
+        </p>
+
+        <h3>Is my text uploaded to a server?</h3>
+        <p>
+            No. This tool processes text locally in your browser.
+            The brand logo is loaded from the Am Developer website.
+        </p>
+    </section>
+
+</article>
+</main>
+
+<footer>
+    <span>Am Developer · Free Browser-Based Utilities</span>
+    <span>
+        <a href="https://amdeveloper.site/">Website</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/Amdeveloperorg/word-character-counter"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+</footer>
+
+<script>
+"use strict";
+
+// Core text analysis
+function analyzeText(text) {
+    const normalized = text.replace(/\r\n?/g, "\n");
+    const trimmed = normalized.trim();
+
+    let words = 0;
+    let sentences = 0;
+
+    if (trimmed) {
+        if (typeof Intl.Segmenter === "function") {
+            const wordSegmenter = new Intl.Segmenter("en-IN", {
+                granularity: "word"
+            });
+
+            const sentenceSegmenter = new Intl.Segmenter("en-IN", {
+                granularity: "sentence"
+            });
+
+            for (const segment of wordSegmenter.segment(trimmed)) {
+                if (segment.isWordLike) words++;
+            }
+
+            for (const segment of sentenceSegmenter.segment(trimmed)) {
+                if (/[\p{L}\p{N}]/u.test(segment.segment)) {
+                    sentences++;
+                }
+            }
+
+        } else {
+            words = trimmed.split(/\s+/u)
+                .filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+
+            sentences = trimmed.split(/[.!?。！？।॥]+/u)
+                .filter(sentence => /[\p{L}\p{N}]/u.test(sentence)).length;
+        }
+    }
+
+    let characters = 0;
+    let withoutWhitespace = 0;
+
+    for (const character of normalized) {
+        characters++;
+
+        if (!/\s/u.test(character)) {
+            withoutWhitespace++;
+        }
+    }
+
+    return {
+        words,
+        characters,
+        withoutWhitespace,
+        sentences,
+        paragraphs: trimmed
+            ? trimmed.split(/\n[^\S\n]*\n+/u)
+                .filter(paragraph => paragraph.trim()).length
+            : 0,
+        lines: normalized.length
+            ? normalized.split("\n").length
+            : 0,
+        reading: Math.ceil(words * 60 / 200),
+        speaking: Math.ceil(words * 60 / 130)
+    };
+}
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remaining = seconds % 60;
+
+    if (!minutes) return remaining + " sec";
+    if (!remaining) return minutes + " min";
+
+    return minutes + "m " + remaining + "s";
+}
+
+// Browser interface
+const $ = id => document.getElementById(id);
+const source = $("source");
+
+let fileVersion = 0;
+let pendingUpdate = null;
+
+function setStatus(message = "", type = "") {
+    $("status").textContent = message;
+    $("status").className = type;
+}
+
+function updateStats() {
+    const result = analyzeText(source.value);
+
+    for (const id of [
+        "words", "characters", "withoutWhitespace",
+        "sentences", "paragraphs", "lines"
+    ]) {
+        $(id).textContent = result[id].toLocaleString("en-IN");
+    }
+
+    $("reading").textContent = formatTime(result.reading);
+    $("speaking").textContent = formatTime(result.speaking);
+
+    $("copy").disabled = !source.value.length;
+    $("download").disabled = !source.value.length;
+}
+
+function scheduleUpdate() {
+    clearTimeout(pendingUpdate);
+
+    pendingUpdate = setTimeout(updateStats, 120);
+}
+
+source.addEventListener("input", () => {
+    fileVersion++;
+    setStatus();
+    scheduleUpdate();
+});
+
+$("file").addEventListener("change", async () => {
+    const version = ++fileVersion;
+    const file = $("file").files[0];
+
+    if (!file) return;
+
+    try {
+        if (file.size > 1048576) {
+            throw new Error("Please select a text file up to 1 MB.");
+        }
+
+        if (!/\.txt$/i.test(file.name) && file.type !== "text/plain") {
+            throw new Error("Please select a plain text file.");
+        }
+
+        const text = await file.text();
+
+        if (version !== fileVersion) return;
+
+        source.value = text.replace(/^\uFEFF/, "");
+        updateStats();
+        setStatus("Text file loaded successfully.", "success");
+
+    } catch (error) {
+        if (version === fileVersion) {
+            setStatus(error.message, "error");
+        }
+    }
+});
+
+$("copy").addEventListener("click", async () => {
+    if (!source.value) return;
+
+    try {
+        if (!navigator.clipboard || !window.isSecureContext) {
+            throw new Error("Clipboard unavailable");
+        }
+
+        await navigator.clipboard.writeText(source.value);
+        setStatus("Text copied successfully.", "success");
+
+    } catch {
+        source.focus();
+        source.select();
+
+        try {
+            if (document.execCommand("copy")) {
+                setStatus("Text copied successfully.", "success");
+                return;
+            }
+        } catch {
+            // Leave the text selected for manual copying.
+        }
+
+        setStatus("Use Ctrl+C or your device's Copy command.");
+    }
+});
+
+$("download").addEventListener("click", () => {
+    if (!source.value) return;
+
+    const blob = new Blob([source.value], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "amdeveloper-text.txt";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+    setStatus("Text download started.", "success");
+});
+
+$("example").addEventListener("click", () => {
+    fileVersion++;
+    $("file").value = "";
+
+    source.value =
+        "Am Developer creates useful software and online tools. " +
+        "Our goal is to simplify everyday digital tasks.\n\n" +
+        "This free word counter helps students, writers and " +
+        "professionals analyze their content.";
+
+    updateStats();
+    setStatus("Example text loaded.", "success");
+});
+
+$("clear").addEventListener("click", () => {
+    fileVersion++;
+    $("file").value = "";
+    source.value = "";
+
+    updateStats();
+    setStatus();
+    source.focus();
+});
+
+updateStats();
+</script>
+
+</body>
+</html>
